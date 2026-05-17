@@ -1,0 +1,21 @@
+Installing Docker Engine on RHEL
+1
+2
+3
+Follow these steps to install Docker Engine on a supported RHEL version (8, 9, or 10) using the official Docker repository.
+
+Uninstall any old or conflicting packages using: sudo dnf remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine podman runc.
+
+Install the dnf-plugins-core package: sudo dnf -y install dnf-plugins-core.
+
+Add the official Docker repository: sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo.
+
+Install the latest Docker Engine, CLI, containerd, Buildx, and Compose plugins: sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin.
+
+If prompted, verify the GPG key fingerprint matches 060A 61C5 1B55 8A7F 742B 77AA C52F EB6B 621E 9F35 and accept it.
+
+Enable and start Docker: sudo systemctl enable --now docker.
+
+Verify the installation by running: sudo docker run hello-world.
+
+(Optional) To run Docker without sudo, add your user to the docker group: sudo usermod -aG docker $USER and then log out and back in.
